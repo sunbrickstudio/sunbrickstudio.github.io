@@ -1,4 +1,1 @@
-# Replace the line below with your exact AdMob publisher snippet from:
-# AdMob -> Apps -> View all apps -> app-ads.txt -> How to set up app-ads.txt
-# Example format (uncomment and replace pub-XXXXXXXXXXXXXXXX with your real ID):
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-5334129167163802, DIRECT, f08c47fec0942fa0
