@@ -1,0 +1,1157 @@
+:root {
+  color-scheme: dark;
+  --night: #08090d;
+  --night-elevated: #10131b;
+  --night-surface: #171b26;
+
+  --stone-gallery: #f4f1ea;
+  --stone-ink: #111318;
+  --stone-muted: #464b57;
+  --stone-line: #d8d1c3;
+
+  --ink-white: #f8f9fc;
+  --ink-silver: #a8b0c0;
+
+  --solar: #f59e0b;
+  --solar-bright: #fbbf24;
+  --emerald: #16794b;
+
+  --hairline-dark: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.2);
+
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--night);
+  scroll-behavior: smooth;
+  scrollbar-color: #2d3446 var(--night);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--night);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3244;
+  border-radius: 999px;
+  border: 2px solid var(--night);
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.3);
+  color: var(--ink-white);
+}
+
+.daylight-studio-chapter ::selection {
+  background: rgba(17, 19, 24, 0.14);
+  color: var(--stone-ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-white);
+  background-color: var(--night);
+  caret-color: var(--solar);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--solar-bright);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.daylight-studio-chapter :focus-visible {
+  outline-color: var(--stone-ink);
+}
+
+section[id] {
+  scroll-margin-top: 92px;
+}
+
+.studio-root {
+  overflow-x: clip;
+}
+
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Floating Smoked-Glass Capsule Navigation */
+.floating-nav-shell {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding-inline: 16px;
+  pointer-events: none;
+}
+
+.floating-nav-pill {
+  pointer-events: auto;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 10px 14px 10px 20px;
+  border-radius: 999px;
+  background-color: rgba(11, 13, 19, 0.76);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 16px 40px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-lockup {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.nav-center-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-item-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-silver);
+  transition: color 160ms var(--ease-out-expo);
+}
+
+.nav-item-link:hover,
+.nav-item-link.is-active {
+  color: var(--ink-white);
+}
+
+.nav-item-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.11);
+  z-index: 0;
+}
+
+.nav-item-text {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-play-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: var(--night);
+  font-family: var(--font-display);
+  font-size: 0.84375rem;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+}
+
+.nav-play-capsule:hover {
+  background-color: var(--solar-bright);
+  color: var(--night);
+}
+
+/* Shared Capsule Buttons */
+.capsule-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition:
+    background-color 180ms var(--ease-out-expo),
+    color 180ms var(--ease-out-expo),
+    box-shadow 180ms var(--ease-out-expo);
+}
+
+.capsule-white {
+  background-color: #ffffff;
+  color: var(--night);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.capsule-white:hover {
+  background-color: var(--solar-bright);
+  color: var(--night);
+}
+
+.capsule-glass {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--ink-white);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.capsule-glass:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--ink-white);
+}
+
+/* CHAPTER 1: Monumental Centered WebGL Shader Hero + 3-Device Triptych */
+.monumental-hero {
+  position: relative;
+  padding-top: 138px;
+  padding-bottom: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.solar-shader-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.hero-center-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.monumental-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.65rem, 6.2vw, 5.15rem);
+  line-height: 1.04;
+  letter-spacing: -0.036em;
+  color: var(--ink-white);
+  max-width: 16ch;
+  margin: 0 0 22px;
+  text-wrap: balance;
+}
+
+.monumental-subcopy {
+  font-size: clamp(1.0625rem, 1.5vw, 1.22rem);
+  line-height: 1.64;
+  color: rgba(248, 249, 252, 0.78);
+  max-width: 54ch;
+  margin: 0 0 32px;
+  text-wrap: pretty;
+}
+
+.hero-capsule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 54px;
+}
+
+/* Rising 3-Phone Sunlit World Triptych */
+.hero-triptych-stage {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  height: 310px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.triptych-center {
+  position: relative;
+  z-index: 3;
+}
+
+.triptych-wing {
+  position: relative;
+  z-index: 2;
+}
+
+.triptych-left {
+  margin-right: -46px;
+  transform: rotate(-7deg) translateY(34px);
+}
+
+.triptych-right {
+  margin-left: -46px;
+  transform: rotate(7deg) translateY(34px);
+}
+
+.triptych-phone {
+  border-radius: 34px 34px 0 0;
+  padding: 10px 10px 0;
+  background: linear-gradient(180deg, #323846 0%, #151821 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+.triptych-phone.is-primary {
+  width: 300px;
+  height: 300px;
+}
+
+.triptych-phone.is-wing {
+  width: 256px;
+  height: 262px;
+  opacity: 0.92;
+}
+
+.phone-bezel-notch {
+  width: 58px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: #0b0d12;
+  margin: 2px auto 8px;
+}
+
+.triptych-screen {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 15px);
+  border-radius: 25px 25px 0 0;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center top;
+}
+
+.triptych-screen-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 11, 16, 0.16) 0%,
+    rgba(9, 11, 16, 0.68) 100%
+  );
+}
+
+.triptych-ui {
+  position: relative;
+  z-index: 1;
+  padding: 16px 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.triptych-top-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(8, 9, 13, 0.68);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-white);
+}
+
+.triptych-mini-grid {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  max-width: 224px;
+}
+
+.triptych-mini-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.triptych-tile {
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.triptych-tile.tone-emerald {
+  background-color: #16794b;
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+}
+
+.triptych-tile.tone-amber {
+  background-color: #f59e0b;
+  color: #08090d;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.triptych-tile.tone-cream {
+  background-color: #f5efe2;
+  color: #151821;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.triptych-tile.tone-slate {
+  background-color: rgba(20, 24, 34, 0.82);
+  color: #cfd5e2;
+}
+
+/* CHAPTER 2: Full-Bleed Kingo World Portal & Titanium Phone Stage */
+.kingo-portal-chapter {
+  position: relative;
+  padding-block: 96px 104px;
+  background-color: var(--night);
+}
+
+.portal-ambient-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background 400ms var(--ease-out-expo);
+}
+
+.portal-container {
+  position: relative;
+  z-index: 1;
+}
+
+.portal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 32px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.portal-brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.portal-kingo-icon {
+  width: 74px;
+  height: 74px;
+  border-radius: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+.portal-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink-white);
+  margin: 0 0 6px;
+}
+
+.portal-subtitle {
+  margin: 0;
+  font-size: 1.03125rem;
+  line-height: 1.55;
+  color: var(--ink-silver);
+  max-width: 52ch;
+}
+
+/* Panoramic Painted World Window + Overlapping Titanium Phone */
+.kingo-theater-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(330px, 0.82fr);
+  gap: 28px;
+  align-items: stretch;
+  margin-bottom: 52px;
+}
+
+.theater-artwork-window {
+  position: relative;
+  min-height: 560px;
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: var(--night-elevated);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
+}
+
+.theater-painted-canvas {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+}
+
+.theater-gradient-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 13, 0.04) 0%,
+    rgba(8, 9, 13, 0.24) 45%,
+    rgba(8, 9, 13, 0.9) 100%
+  );
+}
+
+.theater-world-overlay {
+  position: relative;
+  z-index: 2;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.theater-world-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink-white);
+  margin: 0 0 6px;
+}
+
+.theater-world-desc {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(248, 249, 252, 0.86);
+  max-width: 48ch;
+}
+
+.world-dock {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.world-dock-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border-radius: 14px;
+  border: none;
+  background-color: rgba(11, 13, 19, 0.72);
+  backdrop-filter: blur(12px);
+  color: rgba(248, 249, 252, 0.78);
+  font-family: var(--font-sans);
+  font-size: 0.84375rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 160ms var(--ease-out-expo), color 160ms var(--ease-out-expo), box-shadow 160ms var(--ease-out-expo);
+}
+
+.world-dock-item:hover {
+  background-color: rgba(22, 26, 38, 0.88);
+  color: var(--ink-white);
+}
+
+.world-dock-item.is-selected {
+  background-color: #ffffff;
+  color: var(--night);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.world-dock-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.world-dock-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Titanium Smartphone Chassis */
+.theater-phone-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-perspective-wrap {
+  width: 100%;
+  max-width: 396px;
+  perspective: 1100px;
+}
+
+.titanium-phone-chassis {
+  border-radius: 42px;
+  padding: 12px;
+  background: linear-gradient(160deg, #3a4152 0%, #171b24 48%, #282e3d 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.36),
+    0 32px 72px rgba(0, 0, 0, 0.65);
+  transform-style: preserve-3d;
+}
+
+.titanium-speaker-island {
+  width: 68px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: #08090d;
+  margin: 2px auto 10px;
+}
+
+.phone-screen-viewport {
+  position: relative;
+  border-radius: 31px;
+  overflow: hidden;
+  background-color: #0d1017;
+  padding: 18px 14px 16px;
+}
+
+.phone-world-wallpaper {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  pointer-events: none;
+}
+
+.phone-screen-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 12, 18, 0.56) 0%,
+    rgba(10, 12, 18, 0.88) 60%,
+    rgba(10, 12, 18, 0.95) 100%
+  );
+  pointer-events: none;
+}
+
+.phone-screen-ui {
+  position: relative;
+  z-index: 1;
+}
+
+.phone-hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.phone-game-title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ink-white);
+}
+
+.phone-hud-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.phone-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--ink-white);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out-expo);
+}
+
+.phone-chip-btn:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.phone-chip-btn.is-on {
+  background-color: var(--solar);
+  color: var(--night);
+}
+
+.phone-board {
+  display: grid;
+  gap: 7px;
+  max-width: 296px;
+  margin-inline: auto;
+  perspective: 700px;
+}
+
+.phone-board-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.phone-tile {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  user-select: none;
+  background-color: rgba(13, 16, 23, 0.78);
+  color: var(--ink-white);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.16);
+}
+
+.phone-tile[data-cursor="true"] {
+  box-shadow: inset 0 0 0 2px var(--solar-bright);
+}
+
+.phone-tile[data-filled="true"] {
+  background-color: #f5efe2;
+  color: #111318;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.phone-tile[data-state="correct"] {
+  background-color: var(--emerald);
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+}
+
+.phone-tile[data-state="present"] {
+  background-color: var(--solar);
+  color: var(--night);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.phone-tile[data-state="absent"] {
+  background-color: #252b38;
+  color: #dfe4ef;
+  box-shadow: none;
+}
+
+.phone-status-bar {
+  min-height: 28px;
+  margin: 12px 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-status-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(248, 249, 252, 0.9);
+  text-align: center;
+}
+
+.won-crown-svg {
+  color: var(--solar-bright);
+  flex-shrink: 0;
+}
+
+.phone-keyboard {
+  display: grid;
+  gap: 5px;
+}
+
+.phone-kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 3.5px;
+}
+
+.phone-kb-key {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 35px;
+  padding: 0 2px;
+  border-radius: 7px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--ink-white);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 140ms var(--ease-out-expo);
+}
+
+.phone-kb-key:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.phone-kb-key.is-wide {
+  flex: 1.55 1 0;
+}
+
+.phone-kb-key[data-state="correct"] {
+  background-color: var(--emerald);
+  color: #ffffff;
+}
+
+.phone-kb-key[data-state="present"] {
+  background-color: var(--solar);
+  color: var(--night);
+}
+
+.phone-kb-key[data-state="absent"] {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #7e8699;
+}
+
+/* Open Architectural 3-Column Mode Strip */
+.portal-modes-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  padding-top: 36px;
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.portal-mode-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.portal-mode-top h3 {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink-white);
+  margin: 0;
+}
+
+.portal-mode-tag {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--solar-bright);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.portal-mode-col p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--ink-silver);
+}
+
+/* CHAPTER 3: Sunlit Architectural Gallery Stone Chapter (Light Polarity Shift) */
+.daylight-studio-chapter {
+  background-color: var(--stone-gallery);
+  color: var(--stone-ink);
+  padding-block: 108px;
+}
+
+.daylight-manifesto {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.05rem, 4.1vw, 3.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.032em;
+  color: var(--stone-ink);
+  max-width: 24ch;
+  margin: 0 0 56px;
+  text-wrap: balance;
+}
+
+.daylight-editorial-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--stone-line);
+}
+
+.daylight-col h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--stone-ink);
+  margin: 0 0 12px;
+}
+
+.daylight-col p {
+  margin: 0;
+  font-size: 1.03125rem;
+  line-height: 1.72;
+  color: var(--stone-muted);
+  max-width: 54ch;
+}
+
+/* CHAPTER 4: Dark Obsidian Contact & Colophon */
+.colophon-chapter {
+  background-color: var(--night);
+  color: var(--ink-white);
+  padding-block: 88px 48px;
+}
+
+.colophon-top-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: start;
+  padding-bottom: 68px;
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.colophon-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+  color: var(--ink-white);
+  margin: 0 0 14px;
+}
+
+.colophon-lead {
+  margin: 0 0 28px;
+  font-size: 1.03125rem;
+  line-height: 1.66;
+  color: var(--ink-silver);
+  max-width: 50ch;
+}
+
+.colophon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.colophon-legal-list {
+  display: grid;
+  gap: 12px;
+}
+
+.colophon-doc-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background-color: var(--night-elevated);
+  text-decoration: none;
+  color: var(--ink-white);
+  transition: background-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+}
+
+.colophon-doc-link:hover {
+  background-color: var(--night-surface);
+  color: var(--ink-white);
+  transform: translateY(-2px);
+}
+
+.colophon-doc-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.03125rem;
+  font-weight: 700;
+  color: var(--ink-white);
+  margin-bottom: 4px;
+}
+
+.colophon-doc-sub {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--ink-silver);
+}
+
+.colophon-footer {
+  padding-top: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+}
+
+.colophon-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  color: var(--ink-silver);
+}
+
+.colophon-lockup {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+
+.colophon-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  align-items: center;
+}
+
+.colophon-footer-links a {
+  color: var(--ink-silver);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 160ms var(--ease-out-expo);
+}
+
+.colophon-footer-links a:hover {
+  color: var(--ink-white);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1020px) {
+  .kingo-theater-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .theater-artwork-window {
+    min-height: 440px;
+  }
+
+  .portal-modes-strip,
+  .daylight-editorial-columns,
+  .colophon-top-split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 760px) {
+  .floating-nav-pill {
+    padding: 10px 14px;
+    border-radius: 22px;
+    flex-wrap: wrap;
+  }
+
+  .nav-center-links {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-item-link {
+    padding: 6px 10px;
+    font-size: 0.8125rem;
+  }
+
+  .monumental-hero {
+    padding-top: 154px;
+  }
+
+  .hero-triptych-stage {
+    height: 256px;
+  }
+
+  .triptych-wing {
+    display: none;
+  }
+
+  .triptych-phone.is-primary {
+    width: 288px;
+    height: 256px;
+  }
+
+  .world-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .theater-world-overlay {
+    padding: 22px 18px;
+  }
+
+  .kingo-portal-chapter,
+  .daylight-studio-chapter {
+    padding-block: 72px;
+  }
+
+  .hero-capsule-actions .capsule-btn,
+  .portal-header .capsule-btn,
+  .colophon-actions .capsule-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

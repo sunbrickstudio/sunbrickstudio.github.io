@@ -3,101 +3,131 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kingo — Hesap &amp; Veri Silme / Account &amp; Data Deletion | Sunbrick Studio</title>
+  <title>Hesap ve Veri Silme / Data Deletion — Kingo | Sunbrick Studio</title>
+  <meta name="description" content="Kingo Türkçe Kelime Oyunu (com.sunbrickstudio.kingo) hesap ve bulut verilerini anında kalıcı silme rehberi." />
   <link rel="icon" type="image/png" href="assets/sunbrick_mark.png" />
-  <style>
-    :root {
-      --bg: #160c06;
-      --card: #211209;
-      --border: rgba(236, 184, 86, 0.22);
-      --gold: #f2be5c;
-      --text: #f7eedc;
-      --muted: #c8b498;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.68;
-    }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 36px 20px 64px; }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 28px;
-    }
-    .topbar a { color: var(--gold); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
-    .lockup { height: 34px; }
-    article {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 30px 28px;
-    }
-    h1 { margin: 0 0 8px; color: var(--gold); font-size: 1.55rem; }
-    h2 { margin: 26px 0 10px; color: var(--gold); font-size: 1.15rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    p, li { color: var(--muted); font-size: 0.96rem; }
-    ol, ul { padding-left: 20px; }
-    code {
-      background: rgba(255, 255, 255, 0.07);
-      padding: 2px 6px;
-      border-radius: 5px;
-      color: var(--text);
-    }
-    a { color: var(--gold); }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a href="index.html"><img class="lockup" src="assets/sunbrick_lockup.png" alt="Sunbrick Studio" /></a>
-      <div>
-        <a href="index.html">Ana Sayfa</a> &nbsp;&middot;&nbsp;
-        <a href="privacy.html">Gizlilik Politikası</a>
+  <header class="floating-nav-shell">
+    <div class="floating-nav-pill">
+      <a class="brand-link" href="./" aria-label="Sunbrick Studio Ana Sayfa">
+        <img class="brand-lockup" src="assets/sunbrick_lockup.png" alt="Sunbrick Studio" />
+      </a>
+
+      <nav class="nav-center-links" aria-label="Sayfa bağlantıları">
+        <a class="nav-item-link" href="./">Ana Sayfa</a>
+        <a class="nav-item-link" href="privacy.html">Gizlilik</a>
+        <a class="nav-item-link" href="delete-account.html" aria-current="page">Veri Silme</a>
+      </nav>
+
+      <a class="nav-play-capsule" href="https://play.google.com/store/apps/details?id=com.sunbrickstudio.kingo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span>Google Play</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="doc-hero-banner">
+    <div class="container-read">
+      <div class="doc-hero-top">
+        <img class="doc-app-badge" src="assets/kingo_icon.png" alt="Kingo uygulama ikonu" />
+        <h1 class="doc-hero-title">Hesap ve Veri Silme / Data Deletion</h1>
+      </div>
+
+      <p class="doc-hero-sub">
+        Kingo'daki anonim bulut hesabınızı, haftalık lig kayıtlarınızı ve cihaz içi profilinizi beklemeden, uygulama içinden saniyeler içinde kalıcı olarak silebilirsiniz.
+      </p>
+
+      <dl class="doc-meta-grid">
+        <div class="doc-meta-item">
+          <dt>Uygulama Paketi</dt>
+          <dd><code>com.sunbrickstudio.kingo</code></dd>
+        </div>
+        <div class="doc-meta-item">
+          <dt>Uygulama İçi Süre</dt>
+          <dd>Anında (Kalıcı)</dd>
+        </div>
+        <div class="doc-meta-item">
+          <dt>E-posta Talep Süresi</dt>
+          <dd>En geç 7 gün</dd>
+        </div>
+        <div class="doc-meta-item">
+          <dt>Destek Adresi</dt>
+          <dd><a href="mailto:sunbrickstudio.support@gmail.com">sunbrickstudio.support@gmail.com</a></dd>
+        </div>
+      </dl>
+
+      <div class="lang-pill-bar" aria-label="Dil seçimi">
+        <a class="lang-pill is-primary" href="#tr">Türkçe Rehber</a>
+        <a class="lang-pill" href="#en">English Summary</a>
       </div>
     </div>
+  </section>
 
-    <article>
-      <h1>Kingo · Hesap ve Veri Silme / Data Deletion</h1>
-      <p><strong>Uygulama:</strong> Kingo — Türkçe Kelime Oyunu (<code>com.sunbrickstudio.kingo</code>) · <strong>Geliştirici:</strong> Sunbrick Studio</p>
+  <main class="stone-read-chapter">
+    <div class="container-read">
+      <div class="read-highlights" aria-label="Silme yöntemleri özeti">
+        <div class="read-highlight-box">
+          <h3>Yöntem 1: Oyun İçinden Anında Silme</h3>
+          <p>Ayarlar menüsündeki Veri Sil adımıyla hem bulut hem cihaz verileriniz saniyeler içinde geri döndürülemez biçimde temizlenir.</p>
+        </div>
+        <div class="read-highlight-box">
+          <h3>Yöntem 2: E-posta ile Silme Talebi</h3>
+          <p>Uygulama cihazınızda yüklü değilse destek adresimize tek bir e-posta göndererek tüm sunucu kayıtlarınızı sildirebilirsiniz.</p>
+        </div>
+      </div>
 
-      <h2>Yöntem 1 — Uygulama İçinden Anında Kalıcı Silme (Önerilen)</h2>
-      <ol>
-        <li>Kingo uygulamasını açın.</li>
-        <li><strong>Ana Menü &rarr; Ayarlar (&#9881;)</strong> (veya <strong>Profil</strong> ekranının en altı) bölümüne gidin.</li>
-        <li><strong>GİZLİLİK &amp; YASAL &rarr; VERİ SİL</strong> butonuna dokunun ve <strong>KALICI SİL</strong> seçeneğini onaylayın.</li>
-      </ol>
-      <p>
-        <strong>Silinen veriler (anında, geri alınamaz):</strong>
-      </p>
-      <ul>
-        <li>Supabase bulut sunucusundaki anonim oturum hesabı (<code>auth.users</code>), oyuncu profili (<code>players</code>), haftalık lig kayıtları (<code>league_entries</code>) ve 4'lü Masa oda kayıtları (<code>match_rooms</code>).</li>
-        <li>Cihazınızdaki yerel profil, ilerleme, altın/tema/seri verileri ve özel cihaz kasası (<code>kingo_device_vault</code>).</li>
-      </ul>
-      <p><em>Saklanan veri yoktur — silme işlemi anında tamamlanır.</em></p>
+      <article class="read-prose">
+        <h2 id="tr">Türkçe — Anında ve E-posta ile Veri Silme</h2>
 
-      <h2>Yöntem 2 — E-posta ile Veri Silme Talebi</h2>
-      <p>
-        Uygulamaya erişiminiz yoksa, konu satırına <strong>"Kingo Veri Silme Talebi"</strong> yazarak oyundaki takma adınızla birlikte
-        <a href="mailto:sunbrickstudio.support@gmail.com">sunbrickstudio.support@gmail.com</a> adresine e-posta gönderebilirsiniz.
-        Talepler en geç <strong>7 gün</strong> içinde işleme alınır ve tüm bulut kayıtları kalıcı olarak silinir.
-      </p>
+        <h3>Yöntem 1: Uygulama İçinden Anında Kalıcı Silme (Önerilen)</h3>
+        <ol>
+          <li>Kingo uygulamasını açın.</li>
+          <li><strong>Ana Menü / Ayarlar</strong> (veya <strong>Profil</strong> ekranının en altı) bölümüne gidin.</li>
+          <li><strong>GİZLİLİK &amp; YASAL / VERİ SİL</strong> butonuna dokunun ve <strong>KALICI SİL</strong> seçeneğini onaylayın.</li>
+        </ol>
+        <p><strong>Anında ve geri alınamaz biçimde silinen kayıtlar:</strong></p>
+        <ul>
+          <li>Supabase bulut sunucusundaki anonim oturum hesabı (<code>auth.users</code>), oyuncu profili (<code>players</code>), haftalık lig kayıtları (<code>league_entries</code>), arkadaş masası oda kayıtları (<code>match_rooms</code>), sunucu hediye/promosyon kayıtları ve aktifse Google Play Games bulut kayıt kopyası (<code>SnapshotsClient</code>).</li>
+          <li>Cihazınızdaki yerel profil (<code>SharedPreferences</code>), ilerleme, altın/tema/seri verileri, yerel bildirim zamanlayıcıları (<code>AlarmManager</code>) ve özel cihaz kasası (<code>kingo_device_vault</code>).</li>
+        </ul>
+        <p><em>Silme işlemi tamamlandığında sunucuda veya cihazda hiçbir yedek kopya tutulmaz.</em></p>
 
-      <h2>English Summary — Account &amp; Data Deletion</h2>
-      <p>
-        To permanently delete your anonymous cloud account, league entries, match rooms, and on-device profile immediately, open
-        <strong>Kingo &rarr; Settings &rarr; VERİ SİL &rarr; KALICI SİL</strong>. If you no longer have the app installed, email
-        <a href="mailto:sunbrickstudio.support@gmail.com">sunbrickstudio.support@gmail.com</a> with the subject
-        <code>Kingo Data Deletion Request</code> and your in-game nickname; all associated server records are permanently erased within 7 days with zero retained backup data.
-      </p>
-    </article>
+        <h3>Yöntem 2: E-posta ile Veri Silme Talebi</h3>
+        <p>
+          Uygulamaya erişiminiz yoksa, konu satırına <strong>"Kingo Veri Silme Talebi"</strong> yazarak oyundaki takma adınızla (veya varsa isteğe bağlı kapalı test formuna girdiğiniz e-posta adresiyle) birlikte <a href="mailto:sunbrickstudio.support@gmail.com">sunbrickstudio.support@gmail.com</a> adresine e-posta gönderebilirsiniz. Talepler en geç <strong>7 gün</strong> içinde sonuçlandırılır ve ilgili tüm sunucu kayıtları kalıcı olarak silinir.
+        </p>
+
+        <h2 id="en">English Summary — Account &amp; Data Deletion</h2>
+        <p>
+          To permanently delete your anonymous cloud account, league entries, match rooms, gift records, optional closed-beta opt-in submissions, local <code>AlarmManager</code> schedules, and on-device profile immediately, open <strong>Kingo (<code>com.sunbrickstudio.kingo</code>) / Settings / VERİ SİL / KALICI SİL</strong>.
+        </p>
+        <p>
+          If you no longer have the app installed, email <a href="mailto:sunbrickstudio.support@gmail.com">sunbrickstudio.support@gmail.com</a> with the subject <code>Kingo Data Deletion Request</code> and your in-game nickname (or any email submitted via an optional closed-beta form); all associated server records are permanently erased within 7 days with zero retained backup data.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <div class="colophon-footer-band">
+    <footer class="container-read colophon-footer">
+      <div class="colophon-brand">
+        <img class="colophon-lockup" src="assets/sunbrick_lockup.png" alt="Sunbrick Studio" />
+        <span>&copy; 2026 Sunbrick Studio</span>
+      </div>
+      <div class="colophon-footer-links">
+        <a href="./">Ana Sayfa</a>
+        <a href="privacy.html">Gizlilik Politikası</a>
+        <a href="app-ads.txt">app-ads.txt</a>
+        <a href="mailto:sunbrickstudio.support@gmail.com">sunbrickstudio.support@gmail.com</a>
+      </div>
+    </footer>
   </div>
 </body>
 </html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Kingo 4'lü Masa Daveti — Sunbrick Studio</title>
+  <meta name="description" content="Kingo 4'lü Masa arkadaş odasına katıl." />
+  <link rel="icon" type="image/png" href="../assets/sunbrick_mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="floating-nav-shell">
+    <div class="floating-nav-pill">
+      <a class="brand-link" href="../" aria-label="Sunbrick Studio Ana Sayfa">
+        <img class="brand-lockup" src="../assets/sunbrick_lockup.png" alt="Sunbrick Studio" />
+      </a>
+
+      <nav class="nav-center-links" aria-label="Sayfa bağlantıları">
+        <a class="nav-item-link" href="../">Ana Sayfa</a>
+        <a class="nav-item-link" href="../privacy.html">Gizlilik</a>
+        <a class="nav-item-link" href="../delete-account.html">Veri Silme</a>
+      </nav>
+
+      <a class="nav-play-capsule" href="https://play.google.com/store/apps/details?id=com.sunbrickstudio.kingo" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span>Google Play</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="masa-stage-section">
+    <div class="container masa-theater-grid">
+      <aside class="masa-art-preview masa-art-preview-sub" aria-hidden="true">
+        <div class="masa-art-scrim"></div>
+        <div class="masa-art-caption">
+          <strong>Canlı 4'lü Kelime Masası</strong>
+          <span>Arkadaşlarınla aynı anda kelime düellosu</span>
+        </div>
+      </aside>
+
+      <section class="masa-invite-column" aria-labelledby="invite-heading">
+        <div class="masa-brand-row">
+          <img class="masa-icon" src="../assets/kingo_icon.png" alt="Kingo uygulama ikonu" />
+          <h1 class="masa-title" id="invite-heading">Kingo Masa Daveti</h1>
+        </div>
+
+        <p class="masa-desc" id="invite-description">
+          Arkadaşın seni Kingo'da özel bir kelime masasına davet etti. Uygulama telefonunda yüklüyse aşağıdaki butonla doğrudan odaya geçebilirsin.
+        </p>
+
+        <div class="code-ticket" id="code-plaque" hidden>
+          <span class="code-ticket-value" id="room-code-text">MASA-0000</span>
+          <button type="button" class="copy-pill-btn" id="copy-code-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+            <span id="copy-code-label">Kodu Kopyala</span>
+          </button>
+        </div>
+
+        <div class="masa-alert-box" id="invalid-code-box" role="alert" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>Bu davet bağlantısındaki masa kodu eksik veya geçersiz görünüyor. Arkadaşından yeni bir davet bağlantısı isteyebilir ya da Kingo içinde <strong>4'lü Masa / Kodla Katıl</strong> alanından oda kodunu elle girebilirsin.</span>
+        </div>
+
+        <div class="masa-cta-row">
+          <a class="capsule-btn capsule-emerald" id="open-app-btn" href="kingo://masa" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h6v6"></path>
+              <path d="M10 14 21 3"></path>
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            </svg>
+            Kingo'da Masaya Katıl
+          </a>
+
+          <a class="capsule-btn capsule-white" href="https://play.google.com/store/apps/details?id=com.sunbrickstudio.kingo" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            Google Play'den İndir
+          </a>
+        </div>
+
+        <p class="masa-footnote">
+          Uygulama otomatik açılmadıysa önce <strong>Kingo'da Masaya Katıl</strong> butonuna dokun; telefonunda Kingo yüklü değilse Google Play'den indirip oda kodunu <strong>4'lü Masa / Kodla Katıl</strong> bölümüne yapıştırabilirsin.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <div class="colophon-footer-band">
+    <footer class="container colophon-footer">
+      <div class="colophon-brand">
+        <img class="colophon-lockup" src="../assets/sunbrick_lockup.png" alt="Sunbrick Studio" />
+        <span>&copy; 2026 Sunbrick Studio</span>
+      </div>
+      <div class="colophon-footer-links">
+        <a href="../">Ana Sayfa</a>
+        <a href="../privacy.html">Gizlilik Politikası</a>
+        <a href="../delete-account.html">Hesap ve Veri Silme</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var ROOM_CODE_PATTERN = /^MASA-[A-Z0-9]{4,8}$/;
+      var params = new URLSearchParams(window.location.search);
+      var rawParam = (params.get("kod") || params.get("code") || "").trim().toUpperCase();
+      if (/^[A-Z0-9]{4,8}$/.test(rawParam)) {
+        rawParam = "MASA-" + rawParam;
+      }
+
+      var plaque = document.getElementById("code-plaque");
+      var codeText = document.getElementById("room-code-text");
+      var openBtn = document.getElementById("open-app-btn");
+      var errorBox = document.getElementById("invalid-code-box");
+      var copyBtn = document.getElementById("copy-code-btn");
+      var copyLabel = document.getElementById("copy-code-label");
+
+      if (!ROOM_CODE_PATTERN.test(rawParam)) {
+        errorBox.hidden = false;
+        return;
+      }
+
+      var safeDeepLink = "kingo://masa?kod=" + encodeURIComponent(rawParam);
+      codeText.textContent = rawParam;
+      openBtn.setAttribute("href", safeDeepLink);
+      plaque.hidden = false;
+      openBtn.hidden = false;
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(rawParam).then(function () {
+              copyLabel.textContent = "Kopyalandı";
+              window.setTimeout(function () {
+                copyLabel.textContent = "Kodu Kopyala";
+              }, 1800);
+            }).catch(function () {
+              copyLabel.textContent = rawParam;
+            });
+          } else {
+            copyLabel.textContent = rawParam;
+          }
+        });
+      }
+
+      if (/Android/i.test(navigator.userAgent || "")) {
+        window.setTimeout(function () {
+          window.location.replace(safeDeepLink);
+        }, 180);
+      }
+    })();
+  </script>
+</body>
+</html>

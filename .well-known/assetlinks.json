@@ -1,0 +1,28 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sunbrickstudio.kingo",
+      "sha256_cert_fingerprints": [
+        "4B:96:19:61:C0:52:1F:0D:49:D9:A1:83:1D:4E:5D:83:B2:C2:B9:EE:10:49:0C:6D:88:E4:2A:FA:FA:79:8C:50",
+        "A2:3B:A8:F0:77:DE:F3:7C:56:20:FF:2C:44:FF:E2:EE:B0:61:3F:5F:33:97:E4:61:E1:1E:3B:00:5F:97:5F:E4"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sunbrickstudio.kingo.preview",
+      "sha256_cert_fingerprints": [
+        "4B:96:19:61:C0:52:1F:0D:49:D9:A1:83:1D:4E:5D:83:B2:C2:B9:EE:10:49:0C:6D:88:E4:2A:FA:FA:79:8C:50",
+        "A2:3B:A8:F0:77:DE:F3:7C:56:20:FF:2C:44:FF:E2:EE:B0:61:3F:5F:33:97:E4:61:E1:1E:3B:00:5F:97:5F:E4"
+      ]
+    }
+  }
+]
