@@ -114,6 +114,13 @@
           İzin verirseniz yalnızca cihaz içi yerel zamanlayıcı (<code>AlarmManager</code>) ile 21:00 günlük seri hatırlatması gönderilir;
           harici push sunucusuna bildirim anahtarı gönderilmez.
         </li>
+        <li>
+          <strong>Google Play Oyun Hizmetleri (Başarımlar &amp; Kaydedilmiş Oyunlar):</strong>
+          <em>Çevrimiçi Mod</em> açıkken ve cihazda Google Play Games oturumu aktifse; başarım ilerlemesi ve yerel profil yedeği
+          (altın, seri, açılan temalar/kozmetikler ve istatistikler) oyuncunun kendi Google hesabındaki gizli oyun klasöründe
+          (<code>SnapshotsClient</code> / <code>drive.appdata</code>) saklanır. <em>Ayarlar &gt; GİZLİLİK &amp; YASAL &gt; VERİ SİL</em>
+          çalıştırıldığında bu bulut kaydı da silinir.
+        </li>
       </ul>
 
       <h3>2. Veri Güvenliği ve Şifreleme</h3>
@@ -148,6 +155,7 @@
         <li><strong>Optional Online Features (Supabase, EU-Central Frankfurt):</strong> When <em>Online Mode</em> is enabled, an anonymous random device UUID, user-chosen nickname, cosmetic selection IDs (avatar/frame/title), league points, and temporary 4-player match room state are transmitted exclusively over HTTPS/TLS. Turning off Online Mode in Settings disables cloud sync.</li>
         <li><strong>Optional Rewarded Ads (Google AdMob):</strong> Kingo may integrate Google AdMob to deliver strictly opt-in rewarded video ads. AdMob may process Android Advertising ID (<code>AD_ID</code>), IP-derived approximate location, device/app diagnostics, and ad interaction metrics for ad delivery, frequency capping, and fraud prevention under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
         <li><strong>Local Notifications:</strong> Optional daily 21:00 streak reminders are scheduled strictly on-device without remote push tokens.</li>
+        <li><strong>Google Play Games Services (Achievements &amp; Saved Games):</strong> When <em>Online Mode</em> is enabled and a Google Play Games session is active on Android, achievement progress and a cloud backup of local game progress (coins, streak, unlocked themes/cosmetics, and stats) are stored in the player's own Google account (<code>SnapshotsClient</code> / <code>drive.appdata</code>). Using <code>Settings &rarr; VERİ SİL</code> also deletes this Saved Games snapshot.</li>
       </ul>
 
       <h3>2. Security &amp; Data Deletion</h3>
